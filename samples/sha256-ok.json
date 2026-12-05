@@ -1,0 +1,12 @@
+{
+  "fixtureVersion": 1,
+  "repositoryFormatVersion": 1,
+  "objectFormat": "sha256",
+  "refs": {
+    "HEAD": "0d6e4079e36703ebd37c00722f5891d28b0e2811dc114b129215123adcce3605",
+    "refs/heads/docs": "46b42b4229cd7a39c564e780bb665a8bde4fdf722007e8473f167fe53ed4b995",
+    "refs/heads/main": "0d6e4079e36703ebd37c00722f5891d28b0e2811dc114b129215123adcce3605",
+    "refs/tags/v1": "3bfc269594ef649228e9a74bab00f042efc91d5acc6fbee31a382e80d42388fe"
+  },
+  "github": {"hash_algorithm": "sha256"}
+}
