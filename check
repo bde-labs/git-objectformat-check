@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Offline check: unit tests, then the CLI on the committed samples. Writes no file, needs no network or git.
+set -euo pipefail
+cd "$(dirname "$0")"
+export PYTHONDONTWRITEBYTECODE=1
+python3 -B -m unittest -q tests.test_git_objectformat_check
+expect() {
+  want=$1
+  shift
+  set +e
+  python3 -B -m git_objectformat_check "$@" >/dev/null 2>&1
+  got=$?
+  set -e
+  if [ "$got" -ne "$want" ]; then
+    echo "check: '$*' should exit $want, got $got" >&2
+    exit 1
+  fi
+}
+expect 0 samples/sha256-ok.json
+expect 0 --json samples/sha256-ok.json
+expect 1 samples/mixed-up.json
+expect 1 --json samples/mixed-up.json
+expect 2 samples/missing.json
+expect 2
+echo "check: OK"
